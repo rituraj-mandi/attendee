@@ -1,9 +1,8 @@
-# Attendee — Modern Attendance Tracker
+# Attendee — Modern Attendance Tracker for Android
 
 [![Build Attendee Android APK](https://github.com/attendee/actions/workflows/build_apk.yml/badge.svg)](https://github.com/attendee/actions/workflows/build_apk.yml)
-[![Deploy Attendee PWA to GitHub Pages](https://github.com/attendee/actions/workflows/deploy.yml/badge.svg)](https://github.com/attendee/actions/workflows/deploy.yml)
 
-**Attendee** is an offline-first Android app (built with Capacitor) and installable web app designed for students to track class attendance, manage per-day weekly timetables, and monitor real-time bunk capacity.
+**Attendee** is an offline-first Android app built with Capacitor, designed for students to track class attendance, manage per-day weekly timetables, and monitor real-time bunk capacity.
 
 ---
 
@@ -27,20 +26,20 @@
   - Swipe left/right to navigate smoothly between **Dashboard**, **Today**, and **Subjects**.
 - **Custom Timer Notifications**:
   - Configure custom minutes **before class starts** and/or **after class ends** inside the Settings sidebar.
-  - Uses native Android `AlarmManager` (`@capacitor/local-notifications`) on Android and Service Worker notifications on web, with direct **Attended** / **Absent** notification actions.
+  - Uses native Android `AlarmManager` (`@capacitor/local-notifications`) with direct **Attended** / **Absent** notification actions.
 - **Offline Storage & Google Drive Sync**:
-  - Works 100% offline with `localStorage` + native Android `SharedPreferences` (`@capacitor/preferences`).
+  - Works 100% offline with native Android `SharedPreferences` (`@capacitor/preferences`).
   - Optional **Sign in using Google** in the Settings sidebar automatically saves and syncs `attendee_backup.json` to your private Google Drive `appDataFolder`, with **Delete Data from Drive** and a **Sync Mismatch Found** human-review modal whenever local and cloud data diverge.
 
 ---
 
-## 🚀 Getting Started
+## 🚀 Building the Android APK
 
 ### Prerequisites
 - [Node.js](https://nodejs.org/) (v20+)
-- Android Studio / JDK 21 (for building the Android APK locally)
+- Android Studio & JDK 21
 
-### Setup & Sync
+### Local Build
 
 ```bash
 # Install dependencies
@@ -53,16 +52,15 @@ npm run cap:sync
 npm run android:open
 ```
 
-### Running Web Locally
+Or build the debug APK directly with Gradle:
 
 ```bash
-npm run build:web
-npx serve www
+cd android
+./gradlew assembleDebug
 ```
 
-### Automated Builds (GitHub Actions)
-- **Android APK**: [.github/workflows/build_apk.yml](.github/workflows/build_apk.yml) builds `app-debug.apk` and uploads `Attendee-debug-apk` as a workflow artifact on every push.
-- **GitHub Pages**: [.github/workflows/deploy.yml](.github/workflows/deploy.yml) deploys the web build automatically.
+### Automated APK Builds (GitHub Actions)
+- [.github/workflows/build_apk.yml](.github/workflows/build_apk.yml) automatically builds `app-debug.apk` and uploads `Attendee-debug-apk` as a workflow artifact on every push to `main`/`master`.
 
 ---
 
@@ -70,21 +68,20 @@ npx serve www
 
 ```
 attendee/
-├── index.html                  # App shell, screens, Settings sidebar, & modals
-├── manifest.json               # Web App Manifest
-├── sw.js                       # Service Worker (offline cache & notification actions)
-├── favicon.png                 # App logo & favicon
+├── index.html                  # App UI shell, screens, Settings sidebar, & modals
+├── favicon.png                 # App logo
 ├── capacitor.config.json         # Capacitor Android configuration (com.attendee.app)
 ├── package.json                # Dependencies & build/sync scripts
 ├── css/
 │   └── style.css               # Cobalt & white rounded geometric design system
 ├── js/
 │   └── app.js                  # State, Capacitor bridge, Drive sync, & UI logic
-├── icons/                      # 192px, 512px, and maskable app icons
+├── icons/                      # App icon assets
 ├── scripts/
-│   └── build-www.mjs           # Copies web assets into www/ for Capacitor
+│   └── build-www.mjs           # Copies app assets into www/ for Capacitor
 ├── android/                    # Native Capacitor Android project
-└── .github/workflows/          # Automated APK build & Pages deployment
+└── .github/workflows/
+    └── build_apk.yml           # Automated Android APK build workflow
 ```
 
 ---

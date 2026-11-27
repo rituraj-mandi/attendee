@@ -1512,18 +1512,6 @@
       });
     }
 
-    // Listen for Service Worker notification action clicks
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.addEventListener('message', (event) => {
-        const msg = event.data;
-        if (msg && msg.type === 'NOTIFICATION_ATTENDANCE_ACTION') {
-          if (msg.dateKey && msg.slotId && msg.action) {
-            markClassStatusForDate(msg.dateKey, msg.slotId, msg.action);
-          }
-        }
-      });
-    }
-
     // Auto-sync with Google Drive when coming back online
     window.addEventListener('online', () => {
       autoSyncWhenOnline(false);
@@ -1537,13 +1525,6 @@
           autoSyncWhenOnline(false);
         }
       }
-    });
-
-    // PWA Install Prompt handling
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-      console.log('PWA beforeinstallprompt captured.');
     });
 
     setupSwipeNavigation();
@@ -2551,22 +2532,6 @@
     }
   }
 
-  // Register PWA Service Worker
-  function registerServiceWorker() {
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker
-          .register('./sw.js')
-          .then((reg) => {
-            console.log('[Attendee PWA] Service Worker registered:', reg.scope);
-          })
-          .catch((err) => {
-            console.warn('[Attendee PWA] Service Worker registration failed:', err);
-          });
-      });
-    }
-  }
-
   // App Init
   function init() {
     initDateHeader();
@@ -2575,7 +2540,6 @@
     renderToday();
     renderSubjects();
     switchTab('today');
-    registerServiceWorker();
     setupNativeNotificationListeners();
     hydrateFromNativeStorage();
     updateNotificationUI();

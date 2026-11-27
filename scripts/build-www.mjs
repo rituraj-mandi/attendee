@@ -10,7 +10,7 @@ if (fs.existsSync(outDir)) {
 }
 fs.mkdirSync(outDir, { recursive: true });
 
-const filesToCopy = ['index.html', 'manifest.json', 'sw.js', 'favicon.png'];
+const filesToCopy = ['index.html', 'favicon.png'];
 const dirsToCopy = ['css', 'js', 'icons'];
 
 for (const file of filesToCopy) {
@@ -27,4 +27,4 @@ for (const dir of dirsToCopy) {
   }
 }
 
-console.log('Built www/ for Capacitor.');
+console.log('Built www/ for Capacitor Android.');
