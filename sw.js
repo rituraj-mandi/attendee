@@ -1,5 +1,5 @@
 // Attendee Service Worker for Offline PWA Support
-const CACHE_NAME = 'attendee-pwa-v18';
+const CACHE_NAME = 'attendee-pwa-v19';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
