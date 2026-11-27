@@ -1,84 +1,90 @@
-# Attendee — Modern Attendance Tracker PWA
+# Attendee — Modern Attendance Tracker
 
+[![Build Attendee Android APK](https://github.com/attendee/actions/workflows/build_apk.yml/badge.svg)](https://github.com/attendee/actions/workflows/build_apk.yml)
 [![Deploy Attendee PWA to GitHub Pages](https://github.com/attendee/actions/workflows/deploy.yml/badge.svg)](https://github.com/attendee/actions/workflows/deploy.yml)
 
-A high-fidelity Progressive Web App (PWA) designed for students to effortlessly track subject attendance, manage timetables, and monitor real-time bunk allowances with the obsidian "AttendFlow" theme.
+**Attendee** is an offline-first Android app (built with Capacitor) and installable web app designed for students to track class attendance, manage per-day weekly timetables, and monitor real-time bunk capacity.
 
 ---
 
 ## ✨ Features
 
-- **Obsidian Dark Theme**: Precision-crafted aesthetic (`#09090B` scaffold, `#121215` cards, `#18181C` pills, `#5C8DF6` sapphire accent, `#2B2A30` hairline borders).
-- **Attendance Dashboard**:
-  - Subject cards with jewel-tone monograms and instant attendance percentages.
-  - Tapping any subject card opens its dedicated **Attendance Calendar** showing dates attended, bunked, or cancelled.
-  - Interactive metrics revealing Held, Attended, Bunked, and Target metrics.
-  - Real-time subject search and filtering.
-- **Interactive Attendance Calendar**:
-  - Tapping the top calendar icon opens the full month calendar view with previous/next month navigation.
-  - Visual status indicators for every date: Attended (green), Bunked (red), Cancelled (gray), and Scheduled (blue).
-  - Tapping any date reveals all classes on that date with live attendance status and marking controls.
-- **Today's Schedule**:
+- **Cobalt & White Geometric Design**: Clean `#FFFFFF` canvas, `#F6F8FC` cards, `#2563EB` cobalt accent, rounded geometry, and **Plus Jakarta Sans** + **JetBrains Mono** (`tabular-nums`) typography.
+- **Today's Schedule (Default Screen)**:
+  - Automatically detects the current weekday and populates today's classes sorted chronologically.
   - Day-level quick actions: `Holiday`, `Skip Day`, and `Present`.
-  - Class cards with timetable slots and immediate action buttons (`Attended`, `Absent`, `Cancelled`).
-  - Automatic recalculation of bunk headroom and attendance percentage upon marking.
-- **Subjects & Timetable**:
-  - Configurable subjects with custom timetable time slots.
-  - Floating Action Button (`+`) to add or edit subjects with color badges and target percentages.
-- **PWA Offline & Installable**:
-  - Service Worker (`sw.js`) pre-caching all assets for offline reliability.
-  - Web App Manifest (`manifest.json`) for installing to home screen across Android, iOS, Windows, and macOS.
-  - LocalStorage persistence keeping all attendance data safe locally on the device.
+  - One-tap per-class marking: `Attended`, `Absent`, or `Cancelled`.
+- **Attendance Dashboard**:
+  - Auto-generated subject monogram codes and jewel-tone color badges.
+  - Live bunk capacity status (*"Can bunk next X classes"* / *"Must attend next Y classes"*) and `Held` / `Attended` / `Bunked` / `Target` metrics.
+  - Real-time subject search.
+- **Per-Day Custom Weekly Schedules**:
+  - Toggle individual weekdays (`Monday`–`Sunday`) and set different start/end times per day (including multiple slots on the same day).
+- **Interactive Attendance Calendar**:
+  - Tap the top calendar icon for the full monthly class view, or tap any subject card on the Dashboard to inspect attended, bunked, and cancelled dates for that subject.
+  - Tap any date to view or update attendance for that day.
+- **Horizontal Swipe Navigation**:
+  - Swipe left/right to navigate smoothly between **Dashboard**, **Today**, and **Subjects**.
+- **Custom Timer Notifications**:
+  - Configure custom minutes **before class starts** and/or **after class ends** inside the Settings sidebar.
+  - Uses native Android `AlarmManager` (`@capacitor/local-notifications`) on Android and Service Worker notifications on web, with direct **Attended** / **Absent** notification actions.
+- **Offline Storage & Google Drive Sync**:
+  - Works 100% offline with `localStorage` + native Android `SharedPreferences` (`@capacitor/preferences`).
+  - Optional **Sign in using Google** in the Settings sidebar automatically saves and syncs `attendee_backup.json` to your private Google Drive `appDataFolder`, with **Delete Data from Drive** and a **Sync Mismatch Found** human-review modal whenever local and cloud data diverge.
 
 ---
 
 ## 🚀 Getting Started
 
-Attendee runs directly in any modern browser without requiring any runtime or compilation tools.
+### Prerequisites
+- [Node.js](https://nodejs.org/) (v20+)
+- Android Studio / JDK 21 (for building the Android APK locally)
 
-### Running Locally
-
-You can serve the folder using any static web server:
+### Setup & Sync
 
 ```bash
-# Using Python
-python -m http.server 8080
+# Install dependencies
+npm install
 
-# Using Node.js
-npx serve .
+# Build web assets into www/ and sync Capacitor Android project
+npm run cap:sync
+
+# Open in Android Studio
+npm run android:open
 ```
 
-Open [http://localhost:8080](http://localhost:8080) in your browser.
+### Running Web Locally
 
-### Installing as a PWA
+```bash
+npm run build:web
+npx serve www
+```
 
-1. Open the app in Chrome, Edge, Safari, or Brave.
-2. Click the **Install** button in your browser's address bar or select **Add to Home screen** from the browser menu.
-3. Attendee will launch in standalone window mode and work completely offline.
+### Automated Builds (GitHub Actions)
+- **Android APK**: [.github/workflows/build_apk.yml](.github/workflows/build_apk.yml) builds `app-debug.apk` and uploads `Attendee-debug-apk` as a workflow artifact on every push.
+- **GitHub Pages**: [.github/workflows/deploy.yml](.github/workflows/deploy.yml) deploys the web build automatically.
 
 ---
 
-## 📁 Repository Structure
+## 📁 Project Structure
 
 ```
 attendee/
-├── index.html           # Main PWA application shell & screens
-├── manifest.json        # Web App Manifest for PWA installation
-├── sw.js                # Offline Service Worker cache
-├── favicon.png          # App favicon
+├── index.html                  # App shell, screens, Settings sidebar, & modals
+├── manifest.json               # Web App Manifest
+├── sw.js                       # Service Worker (offline cache & notification actions)
+├── favicon.png                 # App logo & favicon
+├── capacitor.config.json         # Capacitor Android configuration (com.attendee.app)
+├── package.json                # Dependencies & build/sync scripts
 ├── css/
-│   └── style.css        # AttendFlow obsidian palette & layout styles
+│   └── style.css               # Cobalt & white rounded geometric design system
 ├── js/
-│   └── app.js           # App state, bunk capacity math, & controllers
-├── icons/               # 192px, 512px, and maskable PWA app icons
-│   ├── Icon-192.png
-│   ├── Icon-512.png
-│   ├── Icon-maskable-192.png
-│   └── Icon-maskable-512.png
-├── .github/
-│   └── workflows/
-│       └── deploy.yml   # Automated GitHub Pages deployment
-└── README.md
+│   └── app.js                  # State, Capacitor bridge, Drive sync, & UI logic
+├── icons/                      # 192px, 512px, and maskable app icons
+├── scripts/
+│   └── build-www.mjs           # Copies web assets into www/ for Capacitor
+├── android/                    # Native Capacitor Android project
+└── .github/workflows/          # Automated APK build & Pages deployment
 ```
 
 ---
