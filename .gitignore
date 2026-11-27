@@ -1,0 +1,23 @@
+# Dependencies & Build Outputs
+node_modules/
+www/
+
+# Android / Gradle Build Artifacts
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+
+# Logs and temporary files
+*.log
+.DS_Store
+Thumbs.db
+
+# Editor directories
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
