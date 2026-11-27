@@ -1,6 +1,6 @@
 # Attendee — Modern Attendance Tracker for Android
 
-[![Build Attendee Android APK](https://github.com/attendee/actions/workflows/build_apk.yml/badge.svg)](https://github.com/attendee/actions/workflows/build_apk.yml)
+![Attendee](assets/banner.png)
 
 **Attendee** is an offline-first Android app built with Capacitor, designed for students to track class attendance, manage per-day weekly timetables, and monitor real-time bunk capacity.
 
